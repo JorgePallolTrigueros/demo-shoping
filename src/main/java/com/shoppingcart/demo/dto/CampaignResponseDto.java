@@ -14,7 +14,7 @@ public class CampaignResponseDto {
     // Usuarios seleccionados para la campania, en caso de estar vacia, notificar a todos los usuarios registrados
     protected List<String> users =  new ArrayList<>();
     // Porcentaje de descuento donde 1 equivale al 100%
-    protected Double discount;
+    protected java.math.BigDecimal discount;
     // Identificadores de productos afectados, en caso de estar vaciar esta lista afectara a todos los productos
     protected List<Long> products = new ArrayList<>();
     // Dias de duaracion de la campania
