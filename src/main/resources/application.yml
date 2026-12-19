@@ -1,19 +1,46 @@
+server:
+  address: 127.0.0.1
+  port: 8081
+  error:
+    include-message: never
+    include-stacktrace: never
+
 spring:
   jpa:
-    generate-ddl: true
-    show-sql: true
-    hibernate:
-      ddl-auto: update
+    open-in-view: false
+    defer-datasource-initialization: true
+  sql:
+    init:
+      data-locations: classpath:demo.sql
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+
+---
+spring:
+  config:
+    activate:
+      on-profile: externo
   datasource:
-    platform: mysql
-    driver-class-name: com.mysql.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/microservicio_product_v2?serverTimezone=UTC
-    username: root
-    password: Kojinanjo1@
-
-server:
-  port: 8081
-
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  sql:
+    init:
+      mode: never
+  activemq:
+    broker-url: ${ACTIVEMQ_URL}
+    user: ${ACTIVEMQ_USER}
+    password: ${ACTIVEMQ_PASSWORD}
 active-mq:
-  broker-url: tcp://localhost:61616
   queue: demo.queue
+campaign:
+  url: ${CAMPAIGN_URL:http://127.0.0.1:8082}
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
